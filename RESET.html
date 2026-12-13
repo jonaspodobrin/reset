@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RESET</title><meta name="claude:search" content="Eine ruhige Meditations-Webseite für kurze Auszeiten von zwei Minuten, gedacht zum Öffnen per NFC-Handschmeichler. Auf der Startseite startet ein Knopf eine zufällige geführte Übung, ein zweiter führt zur Übersicht aller Übungen wie Atemübung, Körper-Check, Dankbarkeit oder Gedanken sortieren. Oben zählt ein kleiner Kreis die Tage in Folge. Während der Übung atmet ein gezeichneter Stein mit, ein Ring zeigt die verbleibende Zeit, und eine ruhige Stimme liest die Anleitung vor. Danach folgt eine Abschluss-Seite mit Serie, Anzahl der Auszeiten und Knöpfen für eine weitere Übung oder die Startseite. Sanfte Sand- und Salbeitöne, wie eine schlichte Achtsamkeits-App."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#f3efe9,#1b1a18);--card:light-dark(#fbf9f6,#242220);--ink:light-dark(#33302c,#ece7e0);--mute:light-dark(#8b847b,#9c958b);--line:light-dark(#e4ddd3,#34312d);--sage:light-dark(#56604f,#c4cdbd);--on:light-dark(#f6f3ee,#1b1a18);--soft:light-dark(#e6e9e1,#2b2f29);--st1:light-dark(#e2dcd2,#6d675f);--st2:light-dark(#bfb6a9,#45413b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+.wrap{max-width:560px;margin:0 auto;padding:22px 22px 40px;min-height:100vh;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.mark{font:500 15px Jost,sans-serif;letter-spacing:.32em;color:var(--ink)}
+.link{border:0;background:none;color:var(--mute);font-size:15px;min-height:44px;padding:0 4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#v-start .hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 0}
+.stone{width:min(72vw,300px);height:auto;display:block}
+#v-start .stone g{animation:breathe 10s ease-in-out infinite;transform-origin:150px 120px}
+@keyframes breathe{50%{transform:scale(1.05)}}
+#v-start h1{font-size:clamp(40px,11vw,54px);margin-top:26px}
+#v-start .lead{color:var(--mute);margin:12px auto 0;max-width:30ch}
+.acts{display:grid;gap:12px;margin-top:34px;width:100%}
+.btn{min-height:60px;border-radius:999px;border:0;padding:12px 24px;font-size:17px;font-weight:500;transition:transform .2s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.pri{background:var(--sage);color:var(--on)}
+.pri small{display:block;font-weight:400;font-size:13px;opacity:.75}
+.sec{background:none;border:1px solid var(--line);color:var(--ink)}
+.streak{width:58px;height:58px;border-radius:50%;border:1.5px solid var(--sage);color:var(--sage);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.streak b{font-size:19px;font-weight:500}.streak small{font-size:13px;margin-top:2px}.streak.on{background:var(--sage);color:var(--on)}
+</style>
+<section class="view" id="v-start"><div class="wrap">
+<div class="bar"><span class="mark">RESET.</span><span class="streak" id="streak" role="img" aria-label="0 Tage in Folge"><b id="sN">0</b><small>Tage</small></span></div>
+<div class="hero">
+<svg class="stone" viewBox="0 0 300 220" aria-hidden="true"><defs><radialGradient id="sg" cx="38%" cy="30%" r="75%"><stop offset="0" style="stop-color:var(--st1)"/><stop offset="1" style="stop-color:var(--st2)"/></radialGradient></defs><ellipse cx="150" cy="196" rx="110" ry="12" fill="var(--line)"/><g><path d="M40 128C34 76 96 46 156 48C220 50 268 82 262 128C257 168 210 184 150 184C90 184 45 168 40 128Z" fill="url(#sg)"/><path d="M92 82C112 66 140 62 166 64" stroke="var(--card)" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/></g></svg>
+<h1>Nimm dir zwei Minuten.</h1>
+<div class="acts">
+<button class="btn pri" id="rnd" type="button">Zufällige Auszeit starten</button>
+<button class="btn sec" id="toList" type="button">Alle Übungen ansehen</button>
+</div>
+</div>
+</div></section>
+
+<style>
+#v-list h1{font-size:44px;margin:18px 0 6px}
+#v-list .lead{color:var(--mute);margin:0 0 22px}
+.ex{display:grid;gap:12px}
+.card{display:flex;gap:16px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 18px 18px 20px}
+.card:hover{border-color:var(--mute)}
+.card .tx{flex:1}
+.cat{font-size:13px;color:var(--sage);background:var(--soft);border-radius:99px;padding:2px 10px;display:inline-block}
+.card h3{font-size:26px;margin:8px 0 4px}
+.card p{margin:0;color:var(--mute);font-size:15px;line-height:1.45}
+.go{flex:none;width:48px;height:48px;border-radius:50%;background:var(--sage);color:var(--on);display:grid;place-items:center}
+.go svg{width:18px;height:18px}
+</style>
+<section class="view" id="v-list" hidden><div class="wrap">
+<div class="bar"><button class="link" type="button" data-home>← Zurück</button><span class="mark">RESET.</span></div>
+<h1>Übungen</h1>
+<p class="lead">Jede dauert zwei Minuten. Such dir aus, was gerade passt.</p>
+<div class="ex" id="exList"></div>
+</div></section>
+
+<style>
+#v-play .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 0}
+#v-play .cat{margin-bottom:10px}
+#v-play h2{font-size:34px}
+.ring{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:26px 0 22px}
+.ring>svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:3}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--sage);stroke-linecap:round}
+.ring .stone{position:absolute;left:14%;top:22%;width:72%;transition:transform .2s linear}
+#step{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(24px,6.4vw,30px);line-height:1.25;min-height:3.8em;max-width:24ch;margin:0;transition:opacity .6s}
+#step.fade{opacity:0}
+#time{color:var(--mute);font-variant-numeric:tabular-nums;margin:10px 0 0;font-size:15px;letter-spacing:.06em}
+.ctl{display:flex;gap:12px;justify-content:center;margin-top:22px}
+.round{width:60px;height:60px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.round svg{width:20px;height:20px}
+#done{text-align:center}
+#done h2{font-size:40px;margin-bottom:10px}
+#done p{color:var(--mute);margin:0 auto 28px;max-width:30ch}
+</style>
+<section class="view" id="v-play" hidden><div class="wrap">
+<div class="bar"><button class="link" type="button" id="quit">Beenden</button><span><button class="link" type="button" id="voice" aria-pressed="true" hidden>Stimme an</button><button class="link" type="button" id="snd" aria-pressed="true">Klang an</button></span></div>
+<div class="stage" id="playing">
+<span class="cat" id="pCat"></span>
+<h2 id="pTitle"></h2>
+<div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bg" cx="100" cy="100" r="96"/><circle class="fg" id="arc" cx="100" cy="100" r="96"/></svg>
+<svg class="stone" id="pStone" viewBox="0 0 300 220" aria-hidden="true"><defs><radialGradient id="sg2" cx="38%" cy="30%" r="75%"><stop offset="0" style="stop-color:var(--st1)"/><stop offset="1" style="stop-color:var(--st2)"/></radialGradient></defs><path d="M40 128C34 76 96 46 156 48C220 50 268 82 262 128C257 168 210 184 150 184C90 184 45 168 40 128Z" fill="url(#sg2)"/><path d="M92 82C112 66 140 62 166 64" stroke="var(--card)" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/></svg></div>
+<p id="step" aria-live="polite"></p>
+<p id="time"></p>
+<div class="ctl"><button class="round" id="pause" type="button" aria-label="Pause"></button></div>
+</div>
+</div></section>
+
+<style>
+#v-done .hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 0}
+#v-done .stone{width:min(46vw,170px)}
+#v-done h1{font-size:clamp(36px,10vw,48px);margin-top:18px}
+#dSub{color:var(--mute);margin:10px auto 0;max-width:32ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin-top:26px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 8px}
+.stats b{display:block;font:500 30px/1 Jost,system-ui,sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--sage)}
+.stats span{font-size:13px;color:var(--mute);line-height:1.3;display:block;margin-top:6px}
+#dMsg{margin:16px 0 0;font-size:15px}
+</style>
+<section class="view" id="v-done" hidden><div class="wrap">
+<div class="bar"><span class="mark">RESET.</span></div>
+<div class="hero">
+<svg class="stone" viewBox="0 0 300 220" aria-hidden="true"><defs><radialGradient id="sg3" cx="38%" cy="30%" r="75%"><stop offset="0" style="stop-color:var(--st1)"/><stop offset="1" style="stop-color:var(--st2)"/></radialGradient></defs><ellipse cx="150" cy="196" rx="110" ry="12" fill="var(--line)"/><path d="M40 128C34 76 96 46 156 48C220 50 268 82 262 128C257 168 210 184 150 184C90 184 45 168 40 128Z" fill="url(#sg3)"/><path d="M110 118l28 26 54-56" stroke="var(--card)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+<h1 tabindex="-1" id="dH">Schön, dass du da warst.</h1>
+<p id="dSub"></p>
+<div class="stats"><div><b id="dStreak">0</b><span>Tage in Folge</span></div><div><b id="dTotal">0</b><span>Auszeiten insgesamt</span></div><div><b id="dWeek">0</b><span>Minuten diese Woche</span></div></div>
+<p id="dMsg"></p>
+<div class="acts"><button class="btn pri" type="button" id="again">Noch eine Meditation</button><button class="btn sec" type="button" data-home>Zur Startseite</button></div>
+</div>
+</div></section>
+
+<script>{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const breath=[[8,'Setz dich bequem hin. Wir atmen gemeinsam, ganz ohne Eile.']];
+for(let i=0;i<9;i++)breath.push([4,'Einatmen …','in'],[2,'Kurz halten','hold'],[6,'Langsam ausatmen …','out']);
+breath.push([4,'Lass den Atem wieder von selbst fließen.']);
+const EX=[
+{id:'atem',cat:'Atemübung',title:'Ruhiger Atem',desc:'Vier Sekunden ein, sechs aus. Der Stein atmet mit dir.',steps:breath},
+{id:'koerper',cat:'Kurze Meditation',title:'Körper-Check',desc:'Einmal von den Füßen bis zur Stirn spüren, was gerade da ist.',steps:[[10,'Komm an. Spür, wo dein Körper gerade aufliegt.'],[15,'Richte die Aufmerksamkeit auf deine Füße. Einfach wahrnehmen.'],[15,'Wandere hoch zu den Beinen und zum Becken.'],[15,'Spür deinen Bauch, wie er sich beim Atmen hebt und senkt.'],[15,'Brust und Rücken. Wo ist es weit, wo eng?'],[15,'Schultern, Arme, Hände. Lass los, was nicht gehalten werden muss.'],[15,'Nacken, Kiefer, Stirn. Alles darf weich werden.'],[20,'Spür deinen Körper als Ganzes. Du bist hier.']]},
+{id:'dank',cat:'Dankbarkeit',title:'Drei gute Dinge',desc:'Drei kleine Momente von heute, die gut waren.',steps:[[10,'Setz dich bequem hin. Lass die Schultern sinken.'],[10,'Schließ die Augen oder senke den Blick.'],[25,'Denk an etwas Kleines, das heute gut war. Ein Geschmack, ein Satz, ein Moment Licht.'],[25,'Ein zweites Ding. Vielleicht ein Mensch, der dir begegnet ist.'],[25,'Und ein drittes. Es darf ganz unscheinbar sein.'],[15,'Spür kurz nach, wie sich das anfühlt.'],[10,'Atme tief ein und öffne langsam die Augen.']]},
+{id:'wolken',cat:'Gedanken sortieren',title:'Wolken ziehen lassen',desc:'Gedanken bemerken, benennen und weiterziehen lassen.',steps:[[10,'Mach es dir bequem und atme ein paar Mal tief.'],[20,'Beobachte, welche Gedanken gerade auftauchen. Ohne sie zu bewerten.'],[20,'Stell dir vor, jeder Gedanke ist eine Wolke am Himmel.'],[20,'Gib ihr ein Wort: Planen. Erinnern. Sorgen. Dann lass sie weiterziehen.'],[20,'Der Himmel bleibt, auch wenn Wolken kommen und gehen.'],[15,'Gibt es eine Sache, die wirklich wichtig ist? Merk sie dir für später.'],[15,'Kehr zu deinem Atem zurück. Ruhig und gleichmäßig.']]},
+{id:'schultern',cat:'Entspannung',title:'Schultern loslassen',desc:'Anspannen, halten, loslassen. Spürbar leichter in zwei Minuten.',steps:[[10,'Setz oder stell dich aufrecht hin.'],[15,'Zieh die Schultern beim Einatmen hoch zu den Ohren. Halten.'],[10,'Und mit dem Ausatmen fallen lassen.'],[15,'Noch einmal: hochziehen, kurz halten …'],[10,'… und loslassen.'],[20,'Ball die Hände zu Fäusten. Fest. Spür die Spannung.'],[10,'Öffne die Hände. Spür das Kribbeln.'],[15,'Lass den Kopf langsam zu einer Seite sinken, dann zur anderen.'],[15,'Atme tief aus. Dein Körper ist jetzt ein bisschen leichter.']]},
+{id:'sinne',cat:'Achtsamkeit',title:'Fünf Sinne',desc:'Mit allen Sinnen zurück ins Hier und Jetzt.',steps:[[10,'Öffne die Augen und komm im Raum an.'],[25,'Finde fünf Dinge, die du sehen kannst.'],[25,'Vier Dinge, die du spüren kannst. Kleidung, Stuhl, Luft.'],[20,'Drei Dinge, die du hören kannst.'],[15,'Zwei Dinge, die du riechen kannst.'],[15,'Eine Sache, die du schmecken kannst.'],[10,'Du bist hier. In diesem Moment.']]}];
+
+const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>';
+const PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+$('#exList').innerHTML=EX.map(e=>'<button class="card" type="button" data-ex="'+e.id+'"><span class="tx"><span class="cat">'+esc(e.cat)+' · 2 Min</span><h3>'+esc(e.title)+'</h3><p>'+esc(e.desc)+'</p></span><span class="go" aria-hidden="true">'+ARROW+'</span></button>').join('');
+
+const C=2*Math.PI*96;$('#arc').style.strokeDasharray=C;
+let sound=true;try{sound=localStorage.getItem('reset-sound')!=='0'}catch(e){}
+function setSnd(){$('#snd').textContent=sound?'Klang an':'Klang aus';$('#snd').setAttribute('aria-pressed',sound)}setSnd();
+let ac=null;
+function bell(f){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();const t=ac.currentTime;[[f,.22],[f*2.76,.05]].forEach(([fr,v])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=fr;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+4);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+4.1)})}catch(e){}}
+
+let tts=null,voice=true,heard=false,probe=0;try{voice=localStorage.getItem('reset-voice')!=='0'}catch(e){}
+const ss=('speechSynthesis' in window)?window.speechSynthesis:null;let deV=null;
+function pickV(){try{const vs=ss.getVoices();deV=vs.find(v=>/^de/i.test(v.lang)&&/anna|petra|helena|marlene|vicki|katja|female/i.test(v.name))||vs.find(v=>/^de/i.test(v.lang))||null}catch(e){}}
+if(ss){pickV();try{ss.addEventListener('voiceschanged',pickV)}catch(e){}}
+function setVoice(){const b=$('#voice');b.hidden=!(tts||ss);b.textContent=voice?'Stimme an':'Stimme aus';b.setAttribute('aria-pressed',voice)}setVoice();
+(window.claude&&claude.use?claude.use('tts'):Promise.resolve(null)).then(t=>{if(!t)return;tts=t;try{t.onState(({state})=>{if(state==='speaking')heard=true})}catch(e){}setVoice()}).catch(()=>{});
+function local(txt){if(!ss)return;try{ss.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='de-DE';if(deV)u.voice=deV;u.rate=.85;ss.speak(u)}catch(e){}}
+function dropTts(txt){tts=null;setVoice();local(txt)}
+function say(txt){if(!voice||!txt)return;
+if(tts){const t=tts;t.speak(txt,{rate:.85,voice:'airy',language:'de'}).catch(e=>{const c=e&&e.code;if(c==='viewer_stopped'||c==='busy')return;if(c==='rate_limited'){local(txt);return}dropTts(txt)});
+if(!heard){clearTimeout(probe);probe=setTimeout(()=>{if(!heard&&tts===t)dropTts(txt)},3500)}return}
+local(txt)}
+function unlock(){if(!ss)return;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;ss.speak(u)}catch(e){}}
+function hush(){clearTimeout(probe);try{tts&&tts.stop()}catch(e){}try{ss&&ss.cancel()}catch(e){}}
+function show(v){for(const s of document.querySelectorAll('.view'))s.hidden=s.id!=='v-'+v;window.scrollTo(0,0)}
+function route(){const h=location.hash.slice(1);if(h!=='uebung')stop();if(h==='uebersicht')show('list');else if(h==='uebung'&&run)show('play');else if(h==='fertig'&&lastEx)show('done');else{show('start');renderStreak()}}
+window.addEventListener('hashchange',route);
+
+const MSG=['Schön, dass du dir die Zeit genommen hast. Merk dir dieses Gefühl.','Auch das ist in Ordnung. Manchmal wirkt eine Pause erst etwas später.','Probier als Nächstes den ruhigen Atem. Langes Ausatmen beruhigt am schnellsten.'];
+function ds(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+let stats={log:[],n:0},docRef=null,loaded=false,lastEx=null;
+try{const r=JSON.parse(localStorage.getItem('reset-stats')||'null');if(r&&Array.isArray(r.log))stats={log:r.log,n:r.n||r.log.length}}catch(e){}
+function streak(){const set=new Set(stats.log),d=new Date();if(!set.has(ds(d)))d.setDate(d.getDate()-1);let c=0;while(set.has(ds(d))){c++;d.setDate(d.getDate()-1)}return c}
+function weekMin(){const d=new Date();d.setDate(d.getDate()-6);const from=ds(d);return stats.log.filter(x=>x>=from).length*2}
+function renderStreak(){const n=streak(),today=stats.log.includes(ds(new Date()));$('#sN').textContent=n;$('#streak').classList.toggle('on',today);$('#streak').setAttribute('aria-label',n+(n===1?' Tag':' Tage')+' in Folge'+(today?', heute schon erledigt':''))}
+function record(ex){stats.log.push(ds(new Date()));if(stats.log.length>500)stats.log=stats.log.slice(-500);stats.n++;lastEx=ex;
+try{localStorage.setItem('reset-stats',JSON.stringify(stats))}catch(e){}
+if(docRef&&loaded)docRef.set({log:stats.log,n:stats.n}).catch(()=>{});renderStreak()}
+function renderDone(ex){const n=streak();$('#dSub').textContent='Du hast dir zwei Minuten für „'+ex.title+'“ genommen.';$('#dStreak').textContent=n;$('#dTotal').textContent=stats.n;$('#dWeek').textContent=weekMin();
+$('#dMsg').textContent=n<=1?'Der erste Tag deiner Serie. Schön, dass du angefangen hast.':'Du bleibst dran: '+n+' Tage in Folge. Komm morgen wieder, dann werden es '+(n+1)+'.';}
+(async()=>{try{if(!(window.claude&&claude.use))return;const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u)return;const id=await u.id();if(!id)return;const ref=d.doc('data/users/'+id+'/reset');
+const snap=await Promise.race([ref.get(),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),10000))]);
+if(snap.exists){const v=snap.data();const log=[...new Set([...(v.log||[]),...stats.log])].sort();stats={log,n:Math.max(v.n||0,stats.n)};try{localStorage.setItem('reset-stats',JSON.stringify(stats))}catch(e){}}
+docRef=ref;loaded=true;renderStreak()}catch(e){}})();
+renderStreak();
+let run=null,wake=null;
+const reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function pick(){let last='';try{last=localStorage.getItem('reset-last')||''}catch(e){}const pool=EX.filter(e=>e.id!==last);return pool[Math.floor(Math.random()*pool.length)]}
+function start(ex){
+try{localStorage.setItem('reset-last',ex.id)}catch(e){}
+const ends=[];let s=0;for(const st of ex.steps){s+=st[0];ends.push(s)}
+run={ex,ends,total:s,acc:0,t0:performance.now(),paused:false,step:-1};
+$('#pCat').textContent=ex.cat;$('#pTitle').textContent=ex.title;
+$('#pause').innerHTML=PAUSE;$('#pause').setAttribute('aria-label','Pause');
+try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{})}catch(e){}
+unlock();bell(528);
+run.step=0;$('#step').textContent=ex.steps[0][1];say(ex.steps[0][1]);
+if(location.hash!=='#uebung')location.hash='uebung';
+show('play');
+run.raf=requestAnimationFrame(tick)}
+function stop(){hush();if(run){cancelAnimationFrame(run.raf);run=null}if(wake){wake.release().catch(()=>{});wake=null}}
+function fmt(x){x=Math.max(0,Math.ceil(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')}
+function tick(now){
+if(!run)return;
+const el=run.acc+(run.paused?0:(now-run.t0)/1000);
+if(el>=run.total){finish();return}
+let i=run.ends.findIndex(e=>el<e);
+if(i!==run.step){run.step=i;const p=$('#step');p.classList.add('fade');const txt=run.ex.steps[i][1];say(txt);setTimeout(()=>{p.textContent=txt;p.classList.remove('fade')},run.step===0?0:450)}
+const st=run.ex.steps[i],ph=st[2],p=(el-(run.ends[i]-st[0]))/st[0];
+let sc=.96+.04*Math.sin(el/10*2*Math.PI);
+if(ph==='in')sc=.86+.2*p;else if(ph==='hold')sc=1.06;else if(ph==='out')sc=1.06-.2*p;else if(run.ex.id==='atem')sc=.9;
+if(!reduce)$('#pStone').style.transform='scale('+sc.toFixed(3)+')';
+$('#arc').style.strokeDashoffset=C*(1-el/run.total);
+$('#time').textContent=fmt(run.total-el)+' übrig';
+run.raf=requestAnimationFrame(tick)}
+function finish(){const ex=run.ex;stop();bell(396);record(ex);renderDone(ex);location.hash='fertig';show('done');try{$('#dH').focus()}catch(e){}say('Schön, dass du da warst.')}
+
+$('#rnd').addEventListener('click',()=>start(pick()));
+$('#again').addEventListener('click',()=>start(pick()));
+$('#toList').addEventListener('click',()=>{location.hash='uebersicht'});
+for(const b of document.querySelectorAll('[data-home]'))b.addEventListener('click',()=>{stop();location.hash='';show('start')});
+$('#exList').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b)start(EX.find(x=>x.id===b.dataset.ex))});
+$('#quit').addEventListener('click',()=>{stop();location.hash='';show('start')});
+$('#voice').addEventListener('click',()=>{voice=!voice;try{localStorage.setItem('reset-voice',voice?'1':'0')}catch(e){}setVoice();if(!voice)hush()});
+$('#snd').addEventListener('click',()=>{sound=!sound;try{localStorage.setItem('reset-sound',sound?'1':'0')}catch(e){}setSnd()});
+$('#pause').addEventListener('click',()=>{if(!run)return;const now=performance.now();
+if(run.paused){run.paused=false;run.t0=now;try{tts&&tts.resume()}catch(e){}try{ss&&ss.resume()}catch(e){}$('#pause').innerHTML=PAUSE;$('#pause').setAttribute('aria-label','Pause')}
+else{run.acc+=(now-run.t0)/1000;run.paused=true;try{tts&&tts.pause()}catch(e){}try{ss&&ss.pause()}catch(e){}$('#pause').innerHTML=ARROW;$('#pause').setAttribute('aria-label','Weiter')}});
+route();
+}</script>
+</body></html>
